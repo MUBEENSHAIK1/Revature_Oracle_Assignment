@@ -1,0 +1,1051 @@
+SQL> CREATE TABLE EMPLOYEES ( emp_id NUmber GENERATE ALWAYS AS IDENTITY PRIMARY KEY ,  emp_name varchar(30), gender varchar(10), department varchar(20), designation varchar(30) , salary NUMBER  , location varchar(20)joining_date DATE, email varchar(50));
+CREATE TABLE EMPLOYEES ( emp_id NUmber GENERATE ALWAYS AS IDENTITY PRIMARY KEY ,  emp_name varchar(30), gender varchar(10), department varchar(20), designation varchar(30) , salary NUMBER  , location varchar(20)joining_date DATE, email varchar(50))
+                                       *
+ERROR at line 1:
+ORA-00907: missing right parenthesis
+
+
+SQL> CREATE TABLE EMPLOYEES ( emp_id NUmber GENERATE ALWAYS AS IDENTITY PRIMARY KEY ,  emp_name varchar(30), gender varchar(10), department varchar(20), designation varchar(30) , salary NUMBER  , location varchar(20)joining_date DATE, email varchar(50));
+CREATE TABLE EMPLOYEES ( emp_id NUmber GENERATE ALWAYS AS IDENTITY PRIMARY KEY ,  emp_name varchar(30), gender varchar(10), department varchar(20), designation varchar(30) , salary NUMBER  , location varchar(20)joining_date DATE, email varchar(50))
+                                       *
+ERROR at line 1:
+ORA-00907: missing right parenthesis
+
+
+SQL> CREATE TABLE EMPLOYEES ( emp_id Number GENERATED ALWAYS AS IDENTITY PRIMARY KEY ,  emp_name varchar(30), gender varchar(10), department varchar(20), designation varchar(30) , salary NUMBER  , location varchar(20), joining_date DATE, email varchar(50));
+
+Table created.
+
+SQL> DESC employees;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMP_ID                                    NOT NULL NUMBER
+ EMP_NAME                                           VARCHAR2(30)
+ GENDER                                             VARCHAR2(10)
+ DEPARTMENT                                         VARCHAR2(20)
+ DESIGNATION                                        VARCHAR2(30)
+ SALARY                                             NUMBER
+ LOCATION                                           VARCHAR2(20)
+ JOINING_DATE                                       DATE
+ EMAIL                                              VARCHAR2(50)
+
+SQL> INSERT INTO  empdetails (emp_name, gender ,department,designation,salary,location,joining_date,email) values ('Arun' ,'male','IT','developer',45000,'chennai',DATE '2022-01-10','arun@gmail.com');
+
+1 row created.
+
+SQL> insert into empdetails values (DEFAULT, 'Divya', 'Female', 'HR', 'HR Executive', 40000, 'Bangalore', DATE '2021-05-15', 'divya@company.com');
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM empdetails;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT
+---------- ------------------------------ ---------- --------------------
+DESIGNATION                        SALARY LOCATION             JOINING_D
+------------------------------ ---------- -------------------- ---------
+EMAIL
+--------------------------------------------------
+         1 Arun                           male       IT
+developer                           45000 chennai              10-JAN-22
+arun@gmail.com
+
+         2 Divya                          Female     HR
+HR Executive                        40000 Bangalore            15-MAY-21
+divya@company.com
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT
+---------- ------------------------------ ---------- --------------------
+DESIGNATION                        SALARY LOCATION             JOINING_D
+------------------------------ ---------- -------------------- ---------
+EMAIL
+--------------------------------------------------
+
+
+SQL> set pages 5000 lines 5000;
+SQL> SELECT * FROM empdetails;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT           DESIGNATION                        SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                   developer                           45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                   HR Executive                        40000 Bangalore            15-MAY-21 divya@company.com
+
+SQL> set pages 7000 lines 7000;
+SQL> SELECT * FROM empdetails;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT           DESIGNATION                        SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                   developer                           45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                   HR Executive                        40000 Bangalore            15-MAY-21 divya@company.com
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Mubeen', 'Male', 'IT', 'Senior Developer', 55000, 'Chennai', DATE '2023-03-20', 'mubeen@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Ravi', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2020-07-18', 'ravi@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Anita', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2022-09-12', 'anita@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Kumar', 'Male', 'HR', 'Recruiter', 32000, 'Chennai', DATE '2021-11-05', 'kumar@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Divya', 'Female', 'IT', 'Tester', 40000, 'Bangalore', DATE '2022-06-25', 'divya.it@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Rahul', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2020-03-14', NULL);
+
+1 row created.
+
+SQL> INSERT INTO empdetails VALUES (DEFAULT, 'Sneha', 'Female', 'Finance', 'Analyst', NULL, 'Mumbai', DATE '2023-01-08', 'sneha@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Amit', 'Male', 'Sales', 'Sales Manager', 60000, 'Delhi', DATE '2019-12-01', 'amit@company.com');
+
+1 row created.
+
+SQL>  INSERT INTO empdetails values(DEFAULT, 'Pooja', 'Female', 'HR', 'HR Executive', 40000, 'Chennai', DATE '2021-04-19', NULL);
+
+1 row created.
+
+SQL>  INSERT INTO empdetails values(DEFAULT, 'Ramesh', 'Male', 'IT', 'Support Engineer', 30000, 'Hyderabad', DATE '2022-08-10', 'ramesh@company.com');
+
+1 row created.
+
+SQL>  INSERT INTO empdetails values(DEFAULT, 'Suresh', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2020-10-30', 'suresh@company.com');
+
+1 row created.
+
+SQL> Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com');  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');
+Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com');  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com')
+                                                                                                                                                                                                                                                                                *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> select * from dual;
+
+D
+-
+X
+
+SQL> Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com');  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');  select *from dual;
+Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com');  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');  select *from dual
+                                                                                                                                                                                                                                                                                *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com')  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');  select *from dual;
+Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com')  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');  select *from dual
+                                                                                                                                                                                                                                                                                                                                                                                                                    *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com')  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com')  select *from dual;
+Insert all into empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com') into empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com')  into empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com')  select *from dual
+*
+ERROR at line 1:
+ORA-00001: unique constraint (C##MUBEEN.SYS_C008315) violated
+
+
+SQL> SELECT * FROM empdetails;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+
+13 rows selected.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Neha', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2023-02-14', 'neha@company.com');
+
+1 row created.
+
+SQL>  INSERT INTO empdetails values (DEFAULT, 'Arun', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2021-09-09', 'arun.it@company.com');
+
+1 row created.
+
+SQL>  INSERT INTO empdetails values ((DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com'););
+ INSERT INTO empdetails values ((DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');)
+                                 *
+ERROR at line 1:
+ORA-00936: missing expression
+
+
+SQL>  INSERT INTO empdetails values ((DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');
+ INSERT INTO empdetails values ((DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com')
+                                 *
+ERROR at line 1:
+ORA-00936: missing expression
+
+
+SQL>  INSERT INTO empdetails values ((DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');
+ INSERT INTO empdetails values ((DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com')
+                                 *
+ERROR at line 1:
+ORA-00936: missing expression
+
+
+SQL>  INSERT INTO empdetails values (DEFAULT, 'Kiran', 'Male', 'Finance', 'Accountant', NULL, 'Mumbai', DATE '2022-12-21', 'kiran@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Meena', 'Female', 'HR', 'Recruiter', 32000, 'Bangalore', DATE '2020-06-11', 'meena@company.com');
+
+1 row created.
+
+SQL>  INSERT INTO empdetails values(DEFAULT, 'Vijay', 'Male', 'IT', 'Tester', 35000, 'Hyderabad', DATE '2023-04-01', NULL);
+
+1 row created.
+
+SQL> INSERT INTO empdetails values(DEFAULT, 'Anita', 'Female', 'Sales', 'Sales Executive', 38000, 'Delhi', DATE '2021-07-07', 'anita.sales@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Rohit', 'Male', 'IT', 'Developer', 45000, 'Chennai', DATE '2022-11-18', 'rohit@company.com');
+
+1 row created.
+
+SQL> INSERT INTO empdetails values (DEFAULT, 'Sanjay', 'Male', 'IT', 'Developer', NULL, 'Chennai', DATE '2020-02-02', NULL);
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM empdetails;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+21 rows selected.
+
+SQL> SELECT emp_id ,emp_name , department FROM empdetails;
+
+    EMP_ID EMP_NAME                       DEPARTMENT
+---------- ------------------------------ --------------------
+         1 Arun                           IT
+         2 Divya                          HR
+         3 Mubeen                         IT
+         4 Ravi                           Finance
+         5 Anita                          Sales
+         6 Kumar                          HR
+         7 Divya                          IT
+         8 Rahul                          IT
+         9 Sneha                          Finance
+        10 Amit                           Sales
+        11 Pooja                          HR
+        12 Ramesh                         IT
+        13 Suresh                         IT
+        15 Neha                           Sales
+        16 Arun                           IT
+        17 Kiran                          Finance
+        18 Meena                          HR
+        19 Vijay                          IT
+        20 Anita                          Sales
+        21 Rohit                          IT
+        22 Sanjay                         IT
+
+21 rows selected.
+
+SQL> select emp_name ,salary from empdetails;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Arun                                45000
+Divya                               40000
+Mubeen                              55000
+Ravi
+Anita                               38000
+Kumar                               32000
+Divya                               40000
+Rahul                               45000
+Sneha
+Amit                                60000
+Pooja                               40000
+Ramesh                              30000
+Suresh                              45000
+Neha                                38000
+Arun                                45000
+Kiran
+Meena                               32000
+Vijay                               35000
+Anita                               38000
+Rohit                               45000
+Sanjay
+
+21 rows selected.
+
+SQL> select * from empdetails where salary > 40000;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+
+7 rows selected.
+
+SQL> select emp_name, salary from empdetails where salary > 40000;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Arun                                45000
+Mubeen                              55000
+Rahul                               45000
+Amit                                60000
+Suresh                              45000
+Arun                                45000
+Rohit                               45000
+
+7 rows selected.
+
+SQL> select salary from empdetails where salary <= 35000;
+
+    SALARY
+----------
+     32000
+     30000
+     32000
+     35000
+
+SQL> select emp_name from empdetails where salary <= 35000;
+
+EMP_NAME
+------------------------------
+Kumar
+Ramesh
+Meena
+Vijay
+
+SQL> select emp_name, salary from empdetails where salary <= 35000;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Kumar                               32000
+Ramesh                              30000
+Meena                               32000
+Vijay                               35000
+
+SQL> select emp_name, salary from empdetails where salary = 40000;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Divya                               40000
+Divya                               40000
+Pooja                               40000
+
+SQL> select emp_name , joining_date * from empdetails where joining_date > DATE '2022-01-01';
+select emp_name , joining_date * from empdetails where joining_date > DATE '2022-01-01'
+                                 *
+ERROR at line 1:
+ORA-00936: missing expression
+
+
+SQL> select emp_name , joining_date  from empdetails where joining_date > DATE '2022-01-01';
+
+EMP_NAME                       JOINING_D
+------------------------------ ---------
+Arun                           10-JAN-22
+Mubeen                         20-MAR-23
+Anita                          12-SEP-22
+Divya                          25-JUN-22
+Sneha                          08-JAN-23
+Ramesh                         10-AUG-22
+Neha                           14-FEB-23
+Kiran                          21-DEC-22
+Vijay                          01-APR-23
+Rohit                          18-NOV-22
+
+10 rows selected.
+
+SQL> select emp_name , joining_date  from empdetails where joining_date > DATE '2021-01-01';
+
+EMP_NAME                       JOINING_D
+------------------------------ ---------
+Arun                           10-JAN-22
+Divya                          15-MAY-21
+Mubeen                         20-MAR-23
+Anita                          12-SEP-22
+Kumar                          05-NOV-21
+Divya                          25-JUN-22
+Sneha                          08-JAN-23
+Pooja                          19-APR-21
+Ramesh                         10-AUG-22
+Neha                           14-FEB-23
+Arun                           09-SEP-21
+Kiran                          21-DEC-22
+Vijay                          01-APR-23
+Anita                          07-JUL-21
+Rohit                          18-NOV-22
+
+15 rows selected.
+
+SQL> select emp_name , salary  from empdetails where salary between 35000 and 50000;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Arun                                45000
+Divya                               40000
+Anita                               38000
+Divya                               40000
+Rahul                               45000
+Pooja                               40000
+Suresh                              45000
+Neha                                38000
+Arun                                45000
+Vijay                               35000
+Anita                               38000
+Rohit                               45000
+
+12 rows selected.
+
+SQL> select emp_name , salary  from empdetails where salary between 30000 and 45000;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Arun                                45000
+Divya                               40000
+Anita                               38000
+Kumar                               32000
+Divya                               40000
+Rahul                               45000
+Pooja                               40000
+Ramesh                              30000
+Suresh                              45000
+Neha                                38000
+Arun                                45000
+Meena                               32000
+Vijay                               35000
+Anita                               38000
+Rohit                               45000
+
+15 rows selected.
+
+SQL> select emp_name ,joining_date from empdetails where joining_date BETWEEN DATE '2021-01-01' AND DATE '2022-12-31';
+
+EMP_NAME                       JOINING_D
+------------------------------ ---------
+Arun                           10-JAN-22
+Divya                          15-MAY-21
+Anita                          12-SEP-22
+Kumar                          05-NOV-21
+Divya                          25-JUN-22
+Pooja                          19-APR-21
+Ramesh                         10-AUG-22
+Arun                           09-SEP-21
+Kiran                          21-DEC-22
+Anita                          07-JUL-21
+Rohit                          18-NOV-22
+
+11 rows selected.
+
+SQL> select * from empdetails where department in ('IT' , 'HR');
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+14 rows selected.
+
+SQL> SELECT emp_name , from empdetails where location in ('Chennai', 'Bangalore', 'Hyderabad');
+SELECT emp_name , from empdetails where location in ('Chennai', 'Bangalore', 'Hyderabad')
+                  *
+ERROR at line 1:
+ORA-00936: missing expression
+
+
+SQL> SELECT * from empdetails where location in ('Chennai', 'Bangalore', 'Hyderabad');
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+13 rows selected.
+
+SQL> select * from empdetails where salary (32000,38000,40000);
+select * from empdetails where salary (32000,38000,40000)
+                                                        *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select * from empdetails where salary in (32000,38000,40000);
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+
+8 rows selected.
+
+SQL> select * from empdetails where location not in ('mumbai');
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+21 rows selected.
+
+SQL> select * from empdetails where department not in ('IT' 'HR');
+select * from empdetails where department not in ('IT' 'HR')
+                                                       *
+ERROR at line 1:
+ORA-00907: missing right parenthesis
+
+
+SQL> select * from empdetails where department not in ('IT' ,'HR');
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+
+7 rows selected.
+
+SQL> select * from empdetails where designation not in ('Developer' ,'Tester');
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+
+14 rows selected.
+
+SQL> select * from empdetails where emp_name like ' A%';
+
+no rows selected
+
+SQL> select * from empdetails where UPPER(emp_name) like ' A%';
+
+no rows selected
+
+SQL> select * from empdetails where salary IS NULL;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+SQL> select * from empdetails where email IS NULL;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+SQL> select * from empdetails where salary IS NULL;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+SQL> select * from empdetails where email IS NULL;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+
+SQL> select * from empdetails where (emp_name) like ' %i';
+
+no rows selected
+
+SQL> select * from empdetails where LOWER(emp_name) like ' %i';
+
+no rows selected
+
+SQL> select * from empdetails where LOWER(emp_name) like '%i';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+
+SQL> select * from empdetails where UPPER(emp_name) like 'A%';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+
+SQL> select * from empdetails where emp_name like '%Vi%';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+
+SQL> select * from empdetails where emp_name like '%@company.com%';
+
+no rows selected
+
+SQL> select * from empdetails where email like '%@company.com%';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+
+16 rows selected.
+
+SQL> select * from empdetails where disignation like '%Engineer%';
+select * from empdetails where disignation like '%Engineer%'
+                               *
+ERROR at line 1:
+ORA-00904: "DISIGNATION": invalid identifier
+
+
+SQL> select * from empdetails where designation like '%Engineer%';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+
+SQL> select * from empdetails order by salary asc;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+
+21 rows selected.
+
+SQL> select * from empdetails order by department asc, salary DESC;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+
+21 rows selected.
+
+SQL> select * from empdetails order by location asc, emp_name asc;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         7 Divya                          Female     IT                  Tester                       40000 Bangalore            25-JUN-22 divya.it@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+        16 Arun                           Male       IT                  Developer                            45000 Chennai              09-SEP-21 arun.it@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         8 Rahul                          Male       IT                  Developer                            45000 Chennai              14-MAR-20
+        21 Rohit                          Male       IT                  Developer                            45000 Chennai              18-NOV-22 rohit@company.com
+        22 Sanjay                         Male       IT                  Developer                                  Chennai              02-FEB-20
+        13 Suresh                         Male       IT                  Developer                            45000 Chennai              30-OCT-20 suresh@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        12 Ramesh                         Male       IT                  Support Engineer                     30000 Hyderabad            10-AUG-22 ramesh@company.com
+        19 Vijay                          Male       IT                  Tester                       35000 Hyderabad            01-APR-23
+        17 Kiran                          Male       Finance             Accountant                                 Mumbai               21-DEC-22 kiran@company.com
+         4 Ravi                           Male       Finance             Accountant                                 Mumbai               18-JUL-20 ravi@company.com
+         9 Sneha                          Female     Finance             Analyst                                    Mumbai               08-JAN-23 sneha@company.com
+         1 Arun                           male       IT                  developer                            45000 chennai              10-JAN-22 arun@gmail.com
+
+21 rows selected.
+
+SQL> select * from empdetails where department ='IT' AND salary >45000;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         3 Mubeen                         Male       IT                  Senior Developer                     55000 Chennai              20-MAR-23 mubeen@company.com
+
+SQL> select * from empdetails where department ='HR' OR department = 'salary';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+
+SQL> update empdetails set salary = 50000 where salary is null;
+
+4 rows updated.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select emp_name ,salary from empdetails;
+
+EMP_NAME                           SALARY
+------------------------------ ----------
+Arun                                45000
+Divya                               40000
+Mubeen                              55000
+Ravi                                50000
+Anita                               38000
+Kumar                               32000
+Divya                               40000
+Rahul                               45000
+Sneha                               50000
+Amit                                60000
+Pooja                               40000
+Ramesh                              30000
+Suresh                              45000
+Neha                                38000
+Arun                                45000
+Kiran                               50000
+Meena                               32000
+Vijay                               35000
+Anita                               38000
+Rohit                               45000
+Sanjay                              50000
+
+21 rows selected.
+
+SQL> update empdetails set salary = salary + 5000 where department = 'IT';
+
+10 rows updated.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT salary ,count(*) as count from empdetails where salary is not null group by salary having count(*) > 1;
+
+    SALARY      COUNT
+---------- ----------
+     50000          8
+     40000          3
+     60000          2
+     38000          3
+     32000          2
+
+SQL> select * from empdetails where (department, location) in (select department,location from empdetails group by department, location having count(*) >1) order by department,location;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         4 Ravi                           Male       Finance             Accountant                           50000 Mumbai               18-JUL-20 ravi@company.com
+        17 Kiran                          Male       Finance             Accountant                           50000 Mumbai               21-DEC-22 kiran@company.com
+         9 Sneha                          Female     Finance             Analyst                              50000 Mumbai               08-JAN-23 sneha@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+        22 Sanjay                         Male       IT                  Developer                            55000 Chennai              02-FEB-20
+         8 Rahul                          Male       IT                  Developer                            50000 Chennai              14-MAR-20
+        13 Suresh                         Male       IT                  Developer                            50000 Chennai              30-OCT-20 suresh@company.com
+        16 Arun                           Male       IT                  Developer                            50000 Chennai              09-SEP-21 arun.it@company.com
+        21 Rohit                          Male       IT                  Developer                            50000 Chennai              18-NOV-22 rohit@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     60000 Chennai              20-MAR-23 mubeen@company.com
+        12 Ramesh                         Male       IT                  Support Engineer                     35000 Hyderabad            10-AUG-22 ramesh@company.com
+        19 Vijay                          Male       IT                  Tester                       40000 Hyderabad            01-APR-23
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+
+19 rows selected.
+
+SQL> select * from empdetails order by emp_name asc;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+         1 Arun                           male       IT                  developer                            50000 chennai              10-JAN-22 arun@gmail.com
+        16 Arun                           Male       IT                  Developer                            50000 Chennai              09-SEP-21 arun.it@company.com
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+         7 Divya                          Female     IT                  Tester                       45000 Bangalore            25-JUN-22 divya.it@company.com
+        17 Kiran                          Male       Finance             Accountant                           50000 Mumbai               21-DEC-22 kiran@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     60000 Chennai              20-MAR-23 mubeen@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         8 Rahul                          Male       IT                  Developer                            50000 Chennai              14-MAR-20
+        12 Ramesh                         Male       IT                  Support Engineer                     35000 Hyderabad            10-AUG-22 ramesh@company.com
+         4 Ravi                           Male       Finance             Accountant                           50000 Mumbai               18-JUL-20 ravi@company.com
+        21 Rohit                          Male       IT                  Developer                            50000 Chennai              18-NOV-22 rohit@company.com
+        22 Sanjay                         Male       IT                  Developer                            55000 Chennai              02-FEB-20
+         9 Sneha                          Female     Finance             Analyst                              50000 Mumbai               08-JAN-23 sneha@company.com
+        13 Suresh                         Male       IT                  Developer                            50000 Chennai              30-OCT-20 suresh@company.com
+        19 Vijay                          Male       IT                  Tester                       40000 Hyderabad            01-APR-23
+
+21 rows selected.
+
+SQL> select * from empdetails order by joining_date asc;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        22 Sanjay                         Male       IT                  Developer                            55000 Chennai              02-FEB-20
+         8 Rahul                          Male       IT                  Developer                            50000 Chennai              14-MAR-20
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+         4 Ravi                           Male       Finance             Accountant                           50000 Mumbai               18-JUL-20 ravi@company.com
+        13 Suresh                         Male       IT                  Developer                            50000 Chennai              30-OCT-20 suresh@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+        16 Arun                           Male       IT                  Developer                            50000 Chennai              09-SEP-21 arun.it@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+         1 Arun                           male       IT                  developer                            50000 chennai              10-JAN-22 arun@gmail.com
+         7 Divya                          Female     IT                  Tester                       45000 Bangalore            25-JUN-22 divya.it@company.com
+        12 Ramesh                         Male       IT                  Support Engineer                     35000 Hyderabad            10-AUG-22 ramesh@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        21 Rohit                          Male       IT                  Developer                            50000 Chennai              18-NOV-22 rohit@company.com
+        17 Kiran                          Male       Finance             Accountant                           50000 Mumbai               21-DEC-22 kiran@company.com
+         9 Sneha                          Female     Finance             Analyst                              50000 Mumbai               08-JAN-23 sneha@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     60000 Chennai              20-MAR-23 mubeen@company.com
+        19 Vijay                          Male       IT                  Tester                       40000 Hyderabad            01-APR-23
+
+21 rows selected.
+
+SQL> select * from empdetails order by salary dsc;
+select * from empdetails order by salary dsc
+                                         *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended
+
+
+SQL> select * from empdetails order by salary desc;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         3 Mubeen                         Male       IT                  Senior Developer                     60000 Chennai              20-MAR-23 mubeen@company.com
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+        22 Sanjay                         Male       IT                  Developer                            55000 Chennai              02-FEB-20
+        16 Arun                           Male       IT                  Developer                            50000 Chennai              09-SEP-21 arun.it@company.com
+         8 Rahul                          Male       IT                  Developer                            50000 Chennai              14-MAR-20
+         9 Sneha                          Female     Finance             Analyst                              50000 Mumbai               08-JAN-23 sneha@company.com
+        21 Rohit                          Male       IT                  Developer                            50000 Chennai              18-NOV-22 rohit@company.com
+         4 Ravi                           Male       Finance             Accountant                           50000 Mumbai               18-JUL-20 ravi@company.com
+        13 Suresh                         Male       IT                  Developer                            50000 Chennai              30-OCT-20 suresh@company.com
+        17 Kiran                          Male       Finance             Accountant                           50000 Mumbai               21-DEC-22 kiran@company.com
+         1 Arun                           male       IT                  developer                            50000 chennai              10-JAN-22 arun@gmail.com
+         7 Divya                          Female     IT                  Tester                       45000 Bangalore            25-JUN-22 divya.it@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+        19 Vijay                          Male       IT                  Tester                       40000 Hyderabad            01-APR-23
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        12 Ramesh                         Male       IT                  Support Engineer                     35000 Hyderabad            10-AUG-22 ramesh@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+
+21 rows selected.
+
+SQL> select * from empdetails order by salary desc , joining_date asc;
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+        10 Amit                           Male       Sales               Sales Manager                60000 Delhi                01-DEC-19 amit@company.com
+         3 Mubeen                         Male       IT                  Senior Developer                     60000 Chennai              20-MAR-23 mubeen@company.com
+        22 Sanjay                         Male       IT                  Developer                            55000 Chennai              02-FEB-20
+         8 Rahul                          Male       IT                  Developer                            50000 Chennai              14-MAR-20
+         4 Ravi                           Male       Finance             Accountant                           50000 Mumbai               18-JUL-20 ravi@company.com
+        13 Suresh                         Male       IT                  Developer                            50000 Chennai              30-OCT-20 suresh@company.com
+        16 Arun                           Male       IT                  Developer                            50000 Chennai              09-SEP-21 arun.it@company.com
+         1 Arun                           male       IT                  developer                            50000 chennai              10-JAN-22 arun@gmail.com
+        21 Rohit                          Male       IT                  Developer                            50000 Chennai              18-NOV-22 rohit@company.com
+        17 Kiran                          Male       Finance             Accountant                           50000 Mumbai               21-DEC-22 kiran@company.com
+         9 Sneha                          Female     Finance             Analyst                              50000 Mumbai               08-JAN-23 sneha@company.com
+         7 Divya                          Female     IT                  Tester                       45000 Bangalore            25-JUN-22 divya.it@company.com
+        11 Pooja                          Female     HR                  HR Executive                         40000 Chennai              19-APR-21
+         2 Divya                          Female     HR                  HR Executive                         40000 Bangalore            15-MAY-21 divya@company.com
+        19 Vijay                          Male       IT                  Tester                       40000 Hyderabad            01-APR-23
+        20 Anita                          Female     Sales               Sales Executive                      38000 Delhi                07-JUL-21 anita.sales@company.com
+         5 Anita                          Female     Sales               Sales Executive                      38000 Delhi                12-SEP-22 anita@company.com
+        15 Neha                           Female     Sales               Sales Executive                      38000 Delhi                14-FEB-23 neha@company.com
+        12 Ramesh                         Male       IT                  Support Engineer                     35000 Hyderabad            10-AUG-22 ramesh@company.com
+        18 Meena                          Female     HR                  Recruiter                            32000 Bangalore            11-JUN-20 meena@company.com
+         6 Kumar                          Male       HR                  Recruiter                            32000 Chennai              05-NOV-21 kumar@company.com
+
+21 rows selected.
+
+SQL> select * from empdetails where department ='IT' AND  location = 'chennai';
+
+    EMP_ID EMP_NAME                       GENDER     DEPARTMENT          DESIGNATION                         SALARY LOCATION             JOINING_D EMAIL
+---------- ------------------------------ ---------- -------------------- ------------------------------ ---------- -------------------- --------- --------------------------------------------------
+         1 Arun                           male       IT                  developer                            50000 chennai              10-JAN-22 arun@gmail.com
+
+
+
+

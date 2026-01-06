@@ -1,0 +1,185 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Mon Jan 5 23:56:24 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Enter user-name: c##mubeen
+Enter password:
+Last Successful login time: Mon Jan 05 2026 22:44:39 +05:30
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> CREATE TABLE empdetails (
+  2      emp_id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  3      emp_name VARCHAR2(30),
+  4      gender VARCHAR2(10),
+  5      department VARCHAR2(20),
+  6      designation VARCHAR2(30),
+  7      salary NUMBER,
+  8      location VARCHAR2(20),
+  9      joining_date DATE,
+ 10      email VARCHAR2(50)
+ 11  );
+
+Table created.
+
+SQL> show user;
+USER is "C##MUBEEN"
+SQL> select*from empdetails
+  2  dsc empdetails;
+dsc empdetails
+    *
+ERROR at line 2:
+ORA-00933: SQL command not properly ended
+
+
+SQL> desc empdetails;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMP_ID                                    NOT NULL NUMBER
+ EMP_NAME                                           VARCHAR2(30)
+ GENDER                                             VARCHAR2(10)
+ DEPARTMENT                                         VARCHAR2(20)
+ DESIGNATION                                        VARCHAR2(30)
+ SALARY                                             NUMBER
+ LOCATION                                           VARCHAR2(20)
+ JOINING_DATE                                       DATE
+ EMAIL                                              VARCHAR2(50)
+
+SQL> comment on table empdetails is 'Employee details table';
+
+Comment created.
+
+SQL> comment on column empdetails emp_id is 'Auto - increment employee id'
+  2  mubeen;
+comment on column empdetails emp_id is 'Auto - increment employee id'
+*
+ERROR at line 1:
+ORA-00903: invalid table name
+
+
+SQL> COMMENT ON COLUMN empdetails.emp_name IS 'Employee name';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.gender IS 'Male / Female';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.department IS 'Department name';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.designation IS 'Job title';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.salary IS 'Monthly salary';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.location IS 'Work location';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.joining_date IS 'Date of joining';
+
+Comment created.
+
+SQL> COMMENT ON COLUMN empdetails.email IS 'Email ID';
+
+Comment created.
+
+SQL> select * from empdetails;
+
+no rows selected
+
+SQL> select column_name, comments
+  2  from user_col_comments
+  3  where table_name = 'empdetails';
+
+no rows selected
+
+SQL> SELECT * FROM empdetails;
+
+no rows selected
+
+SQL> DESC empdetails;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMP_ID                                    NOT NULL NUMBER
+ EMP_NAME                                           VARCHAR2(30)
+ GENDER                                             VARCHAR2(10)
+ DEPARTMENT                                         VARCHAR2(20)
+ DESIGNATION                                        VARCHAR2(30)
+ SALARY                                             NUMBER
+ LOCATION                                           VARCHAR2(20)
+ JOINING_DATE                                       DATE
+ EMAIL                                              VARCHAR2(50)
+
+SQL> SELECT * FROM empdetails;
+
+no rows selected
+
+SQL> COMMENT ON COLUMN empdetails.emp_id IS 'Auto-increment employee ID';
+
+Comment created.
+
+SQL> SELECT Column_name, comments
+  2  FROM user_col_comments
+  3  WHERE table_name = 'empdetails';
+
+no rows selected
+
+SQL> SELECT column_name, comments
+  2  FROM User_col_comments
+  3  Where table_name = 'EMPDETAILS';
+
+COLUMN_NAME
+--------------------------------------------------------------------------------
+COMMENTS
+--------------------------------------------------------------------------------
+EMP_ID
+Auto-increment employee ID
+
+EMP_NAME
+Employee name
+
+GENDER
+Male / Female
+
+
+COLUMN_NAME
+--------------------------------------------------------------------------------
+COMMENTS
+--------------------------------------------------------------------------------
+DEPARTMENT
+Department name
+
+DESIGNATION
+Job title
+
+SALARY
+Monthly salary
+
+
+COLUMN_NAME
+--------------------------------------------------------------------------------
+COMMENTS
+--------------------------------------------------------------------------------
+LOCATION
+Work location
+
+JOINING_DATE
+Date of joining
+
+EMAIL
+Email ID
+
+
+9 rows selected.
+
+SQL>
